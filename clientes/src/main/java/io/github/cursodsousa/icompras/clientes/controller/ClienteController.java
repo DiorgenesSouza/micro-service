@@ -6,6 +6,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Optional;
+
 @RestController
 @RequestMapping("clientes")
 @RequiredArgsConstructor
@@ -19,11 +21,30 @@ public class ClienteController {
         return ResponseEntity.ok(cliente);
     }
 
+//    @GetMapping("{codigo}")
+//    public ResponseEntity<Cliente> obterDados(@PathVariable("codigo") Long codigo) {
+//        return  service
+//                .obterPorCodigo(codigo)
+//                .map(ResponseEntity::ok)
+//                .orElseGet(() -> ResponseEntity.notFound().build());
+//    }
+
     @GetMapping("{codigo}")
     public ResponseEntity<Cliente> obterDados(@PathVariable("codigo") Long codigo) {
-        return  service
-                .obterPorCodigo(codigo)
-                .map(ResponseEntity::ok)
-                .orElseGet(() -> ResponseEntity.notFound().build());
+
+        // 1. Buscar no serviço
+        Optional<Cliente> optionalCliente = service.obterPorCodigo(codigo);
+
+        // 2. Log ou debug aqui
+        System.out.println("Resultado da busca: " + optionalCliente);
+
+        // 3. Se vier vazio → 404
+        if (optionalCliente.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+
+        // 4. Se encontrou → retorna 200 com o body
+        Cliente cliente = optionalCliente.get();
+        return ResponseEntity.ok(cliente);
     }
 }

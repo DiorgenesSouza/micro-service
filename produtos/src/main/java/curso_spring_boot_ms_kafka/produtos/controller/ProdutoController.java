@@ -7,6 +7,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Optional;
+
 @RestController
 @RequestMapping("produtos")
 @RequiredArgsConstructor
@@ -21,11 +23,29 @@ public class ProdutoController {
         return ResponseEntity.ok(salvo);
     }
 
-    @GetMapping("{codigo}")
-    public ResponseEntity<Produto> obterDados(@PathVariable("codigo") Long codigo){
-       return service
-               .obterPorCodigo(codigo)
-               .map(ResponseEntity::ok)
-               .orElseGet(() -> ResponseEntity.notFound().build());
+//    @GetMapping("{codigo}")
+//    public ResponseEntity<Produto> obterDados(@PathVariable("codigo") Long codigo){
+//       return service
+//               .obterPorCodigo(codigo)
+//               .map(ResponseEntity::ok)
+//               .orElseGet(() -> ResponseEntity.notFound().build());
+//    }
+@GetMapping("{codigo}")
+public ResponseEntity<Produto> obterDados(@PathVariable("codigo") Long codigo) {
+
+    // 1. Buscar o produto no serviço
+    Optional<Produto> optionalProduto = service.obterPorCodigo(codigo);
+
+    // 2. Ponto perfeito para debug/log
+    System.out.println("Resultado da busca por código " + codigo + ": " + optionalProduto);
+
+    // 3. Se não encontrar → retorna 404
+    if (optionalProduto.isEmpty()) {
+        return ResponseEntity.notFound().build();
     }
+
+    // 4. Se encontrou → retorna 200 com o produto
+    Produto produto = optionalProduto.get();
+    return ResponseEntity.ok(produto);
+}
 }

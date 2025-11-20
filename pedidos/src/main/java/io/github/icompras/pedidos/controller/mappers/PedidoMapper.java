@@ -81,7 +81,7 @@ public interface PedidoMapper {
 
     @AfterMapping
     default void afterMapping(@MappingTarget Pedido pedido) {
-        pedido.setStatuspedido(StatusPedido.REALIZADO);
+        pedido.setStatus(StatusPedido.REALIZADO);
         pedido.setDataPedido(LocalDateTime.now());
 
         var total = calcularTotal(pedido);

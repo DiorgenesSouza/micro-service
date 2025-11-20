@@ -18,6 +18,9 @@ public class ClienteService {
     }
 
     public Optional<Cliente> obterPorCodigo(Long codigo) {
-        return repository.findById(codigo);
+        Optional<Cliente> clienteRetornado = repository.findById(codigo);
+        //return repository.findById(codigo);
+
+        return clienteRetornado;
     }
 }

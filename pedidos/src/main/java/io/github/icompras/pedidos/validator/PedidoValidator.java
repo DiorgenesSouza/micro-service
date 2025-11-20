@@ -7,6 +7,7 @@ import io.github.icompras.pedidos.client.representation.ClienteRepresentation;
 import io.github.icompras.pedidos.client.representation.ProdutoRepresentation;
 import io.github.icompras.pedidos.model.ItemPedido;
 import io.github.icompras.pedidos.model.Pedido;
+import io.github.icompras.pedidos.model.exception.ValidationException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
@@ -32,7 +33,8 @@ public class PedidoValidator {
             ClienteRepresentation clientes = response.getBody();
             log.info("Cliente de código {} encontrado: {}", clientes.codigo(), clientes.nome());
         } catch (FeignException.NotFound e){
-            log.error("Cliente não encontrado!");
+            var message = String.format("Cliente de código %d não encontrado.", codigoCliente);
+            throw new ValidationException("codigoCliente", message );
         }
 
     }
@@ -43,7 +45,8 @@ public class PedidoValidator {
             ProdutoRepresentation produto = response.getBody();
             log.info("produto de código {} encontrado: {}", produto.codigo(), produto.nome());
         } catch (FeignException.NotFound e){
-            log.error("Produto não encontrado!");
+            var message = String.format("Produto de código %d não encontrado.", item.getCodigoProduto());
+            throw new ValidationException("codigoProduto", message );
         }
 
     }

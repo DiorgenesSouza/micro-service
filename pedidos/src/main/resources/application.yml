@@ -1,19 +1,27 @@
 spring:
   application:
     name: pedidos
+
   datasource:
     url: jdbc:postgresql://localhost:5555/icompraspedidos
     username: postgres
     password: postgres
     driver-class-name: org.postgresql.Driver
+
   jpa:
     database-platform: org.hibernate.dialect.PostgreSQLDialect
     hibernate:
       ddl-auto: update
-  show-sql: true
-  properties:
-    hibernate:
-      format_sql: true
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  kafka:
+    bootstrap-servers: localhost:29092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
 
 server:
   port: 8080
@@ -25,3 +33,11 @@ icompras:
         url: 'http://localhost:8081/produtos'
       clientes:
         url: 'http://localhost:8082/clientes'
+
+  config:
+    kafka:
+      server-url: "localhost:29092"   # Sem http://
+      topics:
+        pedidos-pagos: 'icompras.pedidos-pagos'
+        pedidos-faturados: 'icompras.pedidos-faturados'
+        pedidos-enviados: 'icompras.pedidos-enviados'

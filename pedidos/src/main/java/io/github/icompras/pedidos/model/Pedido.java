@@ -1,5 +1,6 @@
 package io.github.icompras.pedidos.model;
 
+import io.github.icompras.pedidos.client.representation.ClienteRepresentation;
 import io.github.icompras.pedidos.controller.dto.DadosPagamentosDTO;
 import io.github.icompras.pedidos.controller.dto.ItemPedidoDTO;
 import io.github.icompras.pedidos.model.enums.StatusPedido;
@@ -41,7 +42,7 @@ public class Pedido {
 
     @Column(name = "status")
     @Enumerated(EnumType.STRING)
-    private StatusPedido statuspedido;
+    private StatusPedido status;
 
     @Column(name = "codigo_rastreio")
     private String codigoRastreio;
@@ -53,4 +54,8 @@ public class Pedido {
 
     @OneToMany(mappedBy = "pedido")
     private List<ItemPedido> itens;
+
+    @Transient
+    private ClienteRepresentation dadosCliente;
+
 }
