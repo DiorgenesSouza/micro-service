@@ -18,6 +18,7 @@ public class KafkaConfig {
 
     @Value("${icompras.config.kafka.server-url}")
     private String kafkaServerUrl;
+
     @Bean
     public ProducerFactory<String, String> producerFactory(){
         Map<String, Object> props = new HashMap<>();
@@ -25,13 +26,11 @@ public class KafkaConfig {
         props.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, StringSerializer.class);
         props.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, StringSerializer.class);
         return new DefaultKafkaProducerFactory<>(props);
-
     }
 
     @Bean
     public KafkaTemplate<String, String> kafkaTemplate(
             ProducerFactory<String, String> producerFactory){
         return new KafkaTemplate<>(producerFactory);
-
     }
 }

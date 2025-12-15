@@ -32,9 +32,29 @@
 			<location>C:/curso-springsboot-ms-kafka/faturamento/src/main/resources/reports/nota-fiscal.jl.jasper</location>
 		</link>
 		<link>
-			<name>nota-fiscal.jl_1.jrxml</name>
+			<name>nota-fiscal.jl_2.jasper</name>
 			<type>1</type>
-			<location>C:/curso-springsboot-ms-kafka/faturamento/src/main/resources/reports/nota-fiscal.jl.jrxml</location>
+			<location>C:/Users/User/Desktop/Comandos Angular/MyReports/nota-fiscal.jl.jasper</location>
+		</link>
+		<link>
+			<name>nota-fiscal.jl_3.jasper</name>
+			<type>1</type>
+			<location>C:/Users/User/Desktop/Comandos Angular/MyReports/nota-fiscal.jl.jasper</location>
+		</link>
+		<link>
+			<name>nota-fiscal.jl_4.jasper</name>
+			<type>1</type>
+			<location>C:/Users/User/Desktop/Comandos Angular/MyReports/nota-fiscal.jl.jasper</location>
+		</link>
+		<link>
+			<name>nota-fiscal.jl_5.jasper</name>
+			<type>1</type>
+			<location>C:/Users/User/Desktop/Comandos Angular/MyReports/nota-fiscal.jl.jasper</location>
+		</link>
+		<link>
+			<name>nota-fiscal.jl_6.jasper</name>
+			<type>1</type>
+			<location>C:/Users/User/Desktop/Comandos Angular/MyReports/nota-fiscal.jl.jasper</location>
 		</link>
 	</linkedResources>
 </projectDescription>

@@ -14,11 +14,18 @@ public class ProdutoService {
     private final ProdutoRepository repository;
 
     public Produto salvar(Produto produto) {
+
         return repository.save(produto);
     }
 
     public Optional<Produto> obterPorCodigo(Long codigo) {
+
         return repository.findById(codigo);
+    }
+
+    public void deletar(Produto produto) {
+        produto.setAtivo(false);
+        repository.save(produto);
     }
 }
 

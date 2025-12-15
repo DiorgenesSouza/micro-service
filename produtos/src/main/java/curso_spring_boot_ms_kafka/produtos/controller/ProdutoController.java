@@ -4,8 +4,10 @@ import curso_spring_boot_ms_kafka.produtos.model.Produto;
 import curso_spring_boot_ms_kafka.produtos.service.ProdutoService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.Optional;
 
@@ -48,4 +50,16 @@ public ResponseEntity<Produto> obterDados(@PathVariable("codigo") Long codigo) {
     Produto produto = optionalProduto.get();
     return ResponseEntity.ok(produto);
 }
+
+    @DeleteMapping("{codigo}")
+    public ResponseEntity<Void> deletar(@PathVariable("codigo") Long codigo){
+        var produto = service.obterPorCodigo(codigo)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Produto inexistente"
+                ));
+
+        service.deletar(produto);
+        return ResponseEntity.noContent().build();
+    }
 }

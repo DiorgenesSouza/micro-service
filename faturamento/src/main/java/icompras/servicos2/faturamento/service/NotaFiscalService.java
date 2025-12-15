@@ -35,6 +35,11 @@ public class NotaFiscalService {
             params.put("DATA_PEDIDO", pedido.data());
             params.put("TOTAL_PEDIDO", pedido.total());
 
+           // params.put("LOGO", logo.getFile().getAbsolutePath());
+
+            params.put("LOGO", logo.getInputStream());
+
+
             var dataSource = new JRBeanCollectionDataSource(pedido.itens());
 
             JasperReport jasperReport = JasperCompileManager.compileReport(inputStream);

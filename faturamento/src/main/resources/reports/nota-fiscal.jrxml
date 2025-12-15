@@ -10,7 +10,7 @@
 	<parameter name="TELEFONE" class="java.lang.String"/>
 	<parameter name="DATA_PEDIDO" class="java.lang.String"/>
 	<parameter name="TOTAL_PEDIDO" class="java.math.BigDecimal"/>
-	<parameter name="LOGO" class="java.lang.String"/>
+	<parameter name="LOGO" class="java.io.InputStream"/>
 	<query language="sql"><![CDATA[]]></query>
 	<field name="codigo" class="java.lang.Long"/>
 	<field name="nome" class="java.lang.String"/>
@@ -19,12 +19,11 @@
 	<field name="total" class="java.math.BigDecimal"/>
 	<background splitType="Stretch"/>
 	<title height="111" splitType="Stretch">
-		<element kind="image" uuid="9af0aac6-265d-4712-a93c-e02add5678a0" x="180" y="0" width="200" height="80" onErrorType="Blank">
+		<element kind="image" uuid="d5c8f6f1-0d54-4e5d-bd29-7c73b56813d3" x="0" y="0" width="565" height="100" hImageAlign="Center">
 			<expression><![CDATA[$P{LOGO}]]></expression>
 		</element>
 		<element kind="staticText" uuid="64ca8896-d9cb-45b9-9e31-5a9f0d430fa1" x="-5" y="80" width="565" height="30" fontSize="16.0" bold="true" hTextAlign="Center">
-			<text><![CDATA[Nota Fiscal
-]]></text>
+			<text><![CDATA[Nota Fiscal]]></text>
 			<box>
 				<topPen lineWidth="0.5"/>
 				<bottomPen lineWidth="0.5"/>

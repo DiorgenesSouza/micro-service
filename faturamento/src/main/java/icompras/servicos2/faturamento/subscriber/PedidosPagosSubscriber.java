@@ -2,10 +2,9 @@ package icompras.servicos2.faturamento.subscriber;
 
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import icompras.servicos2.faturamento.GeradorNotaFiscalService;
+import icompras.servicos2.faturamento.service.GeradorNotaFiscalService;
 import icompras.servicos2.faturamento.mapper.PedidoMapper;
 import icompras.servicos2.faturamento.model.Pedido;
-import icompras.servicos2.faturamento.subscriber.representation.DetalheItemPedidoRepresentation;
 import icompras.servicos2.faturamento.subscriber.representation.DetalhePedidoRepresentation;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

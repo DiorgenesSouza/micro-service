@@ -32,6 +32,10 @@ public class PedidoValidator {
             var response = clientesClients.obterDados(codigoCliente);
             ClienteRepresentation clientes = response.getBody();
             log.info("Cliente de código {} encontrado: {}", clientes.codigo(), clientes.nome());
+
+            if (!clientes.ativo()){
+                throw new ValidationException("codigoCliente", "cliente inativo.");
+            }
         } catch (FeignException.NotFound e){
             var message = String.format("Cliente de código %d não encontrado.", codigoCliente);
             throw new ValidationException("codigoCliente", message );
@@ -44,6 +48,10 @@ public class PedidoValidator {
             var response = produtosClient.obterDados(item.getCodigoProduto());
             ProdutoRepresentation produto = response.getBody();
             log.info("produto de código {} encontrado: {}", produto.codigo(), produto.nome());
+
+            if (!produto.ativo()){
+                throw new ValidationException("codigoProduto", "Produto inativo.");
+            }
         } catch (FeignException.NotFound e){
             var message = String.format("Produto de código %d não encontrado.", item.getCodigoProduto());
             throw new ValidationException("codigoProduto", message );

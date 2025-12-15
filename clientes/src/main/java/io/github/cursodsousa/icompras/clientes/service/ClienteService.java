@@ -23,4 +23,9 @@ public class ClienteService {
 
         return clienteRetornado;
     }
+
+    public void deletar(Cliente cliente) {
+        cliente.setAtivo(false);
+        repository.save(cliente);
+    }
 }
